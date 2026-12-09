@@ -1,0 +1,95 @@
+/* Mind Anchor Toolkit PDFs, Part V brand. Navy #0B1238, gold #E2B84E, deep gold #B98A1E, ivory #F5EFE0. */
+@font-face{font-family:YS;src:url(file://{FONTS}/YS.ttf)}
+@font-face{font-family:FT;src:url(file://{FONTS}/FT.ttf)}
+@font-face{font-family:CZ;src:url(file://{FONTS}/Cinzel.ttf)}
+@font-face{font-family:CG;src:url(file://{FONTS}/CG-Italic.ttf);font-style:italic}
+@page{size:A4;margin:20mm 18mm 20mm 18mm;
+  @top-left{content:"MIND ANCHOR";font:600 7pt CZ;letter-spacing:.22em;color:#B98A1E}
+  @top-right{content:"Proximity OS · Toolkit {NO} · {TITLE}";font:7.5pt FT;color:#5a5f73}
+  @bottom-left{content:"mindanchors.com";font:7.5pt FT;color:#5a5f73}
+  @bottom-right{content:counter(page) " / " counter(pages);font:7.5pt FT;color:#5a5f73}}
+@page cover{margin:0;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}
+body{font:10.2pt/1.55 FT;color:#1B1F33;margin:0}
+h1,h2,h3{font-family:YS;font-weight:400;color:#0B1238;margin:0}
+h2{font-size:21pt;line-height:1.12;margin:1mm 0 4mm}
+h3{font-size:12.5pt;margin:6mm 0 2mm}
+p{margin:0 0 2.6mm}
+.pg{page-break-before:always}
+.eyebrow{font:700 7.5pt FT;letter-spacing:.18em;text-transform:uppercase;color:#B98A1E}
+blockquote{font:italic 14.5pt/1.35 CG;color:#0B1238;border-left:2.2pt solid #E2B84E;margin:4mm 0 5mm;padding:1mm 0 1mm 5mm}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{padding:1.4mm 0 1.4mm 7mm;border-bottom:.4pt solid #ded5c0;position:relative}
+ul.ticks li::before{content:"◆";color:#E2B84E;font-size:6.5pt;position:absolute;left:1mm;top:2.6mm}
+.note{background:#F5EFE0;border-left:2.2pt solid #E2B84E;padding:3mm 4.5mm;margin-top:7mm;font-size:9.5pt}
+
+/* cover and back page */
+.cover{page:cover;height:297mm;background:#0B1238;color:#F5EFE0;position:relative}
+.cover .top{position:absolute;left:22mm;top:22mm;width:auto;margin:0;border-collapse:collapse}
+.cover .top td{vertical-align:middle;padding:0 5mm 0 0}
+.cover .top img{width:20mm}
+.wm{font:600 13pt CZ;letter-spacing:.22em;color:#E2B84E}
+.tag{font:italic 12pt CG;color:#E2B84E}
+.cover .mid{position:absolute;left:22mm;right:22mm;top:98mm}
+.kicker{font:700 8pt FT;letter-spacing:.2em;text-transform:uppercase;color:#E2B84E}
+.cover h1{color:#F5EFE0;font-size:40pt;line-height:1.05;margin:5mm 0 4mm}
+.cover .motto{font:italic 19pt CG;color:#E2B84E;margin:0 0 9mm}
+.cover .sub{font-size:11.5pt;max-width:135mm;opacity:.9}
+.cover .foot{position:absolute;left:22mm;right:22mm;bottom:18mm;border-top:.6pt solid #E2B84E;padding-top:4mm;display:flex;justify-content:space-between;font-size:8.5pt;color:#E2B84E}
+.back{page-break-before:always;text-align:center;padding-top:30mm}
+.back img{width:30mm}
+.back .wm{margin-top:4mm;font-size:14pt}
+.back .tag{margin-top:1mm}
+.back .set{margin:16mm auto 0;width:110mm;text-align:left;border-top:.6pt solid #E2B84E;border-bottom:.6pt solid #E2B84E;padding:6mm 0}
+.back .set .kicker{color:#B98A1E}
+.back ol{margin:3mm 0 4mm;padding-left:6mm;font-family:YS;font-size:12pt;color:#0B1238}
+.back ol li{margin:1.5mm 0}
+.back ol li.here{color:#B98A1E}
+.back .set p{font-size:9pt;color:#5a5f73;margin:0}
+.back .small{margin:16mm auto 0;width:135mm;font-size:8pt;color:#5a5f73;text-align:left}
+
+/* matrix */
+table.matrix{border-collapse:separate;border-spacing:2mm;margin:4mm -2mm}
+table.matrix td.ay{width:6mm;vertical-align:middle;padding:0}
+table.matrix td.ay span{display:block;transform:rotate(-90deg);white-space:nowrap;width:6mm;font:700 7pt FT;letter-spacing:.14em;text-transform:uppercase;color:#B98A1E}
+table.matrix td.ax{text-align:center;font:700 7pt FT;letter-spacing:.14em;text-transform:uppercase;color:#B98A1E;padding:0}
+.q{border:.6pt solid #ded5c0;padding:4mm;background:#FBF7EE;height:22mm;vertical-align:top;width:50%}
+.q small{display:block;font:700 7.5pt FT;letter-spacing:.14em;text-transform:uppercase;color:#B98A1E}
+.q b{display:block;font-family:YS;font-weight:400;font-size:12pt;color:#0B1238;margin:1.5mm 0 1mm}
+.q span{font-size:9pt;color:#5a5f73}
+.q.q4{background:#0B1238;border-color:#0B1238}.q.q4 b{color:#F5EFE0}.q.q4 small{color:#E2B84E}.q.q4 span{color:#E2B84E}
+dl.defs{display:grid;grid-template-columns:48mm 1fr;margin:0;border-top:.6pt solid #0B1238}
+dl.defs dt{font-weight:700;color:#0B1238;padding:1.8mm 0;border-bottom:.4pt solid #ded5c0}
+dl.defs dd{margin:0;padding:1.8mm 0;border-bottom:.4pt solid #ded5c0}
+
+/* questions and writing space */
+.qhead{margin:7mm 0 2.5mm;font-family:YS;font-size:14.5pt;color:#0B1238;line-height:1.2;page-break-after:avoid}
+.qhead span{display:block;font:700 7.5pt FT;letter-spacing:.18em;text-transform:uppercase;color:#B98A1E;margin-bottom:1mm}
+.qhead.small{font-size:12.5pt;margin-top:6mm}
+.ask{font-weight:600;color:#0B1238;margin:4mm 0 1.5mm;page-break-after:avoid}
+.write{border:.6pt solid #ded5c0;background:repeating-linear-gradient(transparent 0 8.6mm,#e6dfcf 8.6mm 9mm);page-break-inside:avoid}
+.scale{display:flex;align-items:center;gap:4mm;margin:3mm 0 2mm;page-break-inside:avoid}
+.scale b{font-size:9pt;color:#0B1238;width:46mm}
+.scale .dots{display:flex;gap:2.2mm}
+.scale .dots span{width:7.5mm;height:7.5mm;border:.7pt solid #B98A1E;border-radius:50%;text-align:center;line-height:7.3mm;font-size:8.5pt;color:#0B1238}
+table{width:100%;border-collapse:collapse;margin:3mm 0;page-break-inside:avoid}
+table.two th{background:#0B1238;color:#E2B84E;font:700 8pt FT;letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:2.2mm 3mm}
+table.two td{border:.6pt solid #ded5c0;vertical-align:top;padding:2mm 3mm;width:50%}
+table.two ul{margin:0;padding-left:4.5mm}
+table.grid th{text-align:left;font:700 7.5pt FT;letter-spacing:.12em;text-transform:uppercase;color:#B98A1E;border-bottom:1pt solid #0B1238;padding:1.8mm 2mm 1.8mm 0}
+table.grid td{border-bottom:.5pt solid #ded5c0;padding:2.8mm 2mm 2.8mm 0;vertical-align:top}
+table.grid td:nth-child(2){border-left:.5pt solid #ded5c0;padding-left:3mm}
+table.grid .n{width:20mm;text-align:right;color:#5a5f73}
+table.grid tr.tot td{border-top:1pt solid #0B1238;font-weight:700;color:#0B1238}
+table.quad td:first-child{width:16mm;text-align:left;color:#0B1238;font-size:12pt}
+table.quad td:nth-child(2){border-left:0}
+table.quad tr.hi td{background:#F5EFE0}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:3mm 0}
+.yn div{border:.6pt solid #ded5c0;padding:3.5mm;font-size:9.5pt}
+.yn b{display:block;font-family:YS;font-weight:400;font-size:11.5pt;color:#0B1238;margin-bottom:1mm}
+.yn .stop{background:#0B1238;color:#F5EFE0;border-color:#0B1238}.yn .stop b{color:#E2B84E}
+.bands{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:4mm;font-size:9pt}
+.bands div{border-top:2pt solid #E2B84E;padding-top:2mm}
+.bands b{display:block;font-family:YS;font-weight:400;font-size:13pt;color:#0B1238}
+ol.steps{padding-left:6mm;margin:2mm 0 2mm}
+ol.steps li{margin:1.6mm 0;padding-left:1mm}
+ol.steps li::marker{color:#B98A1E;font-weight:700}

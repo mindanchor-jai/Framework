@@ -46,8 +46,13 @@ p{margin:0 0 .8em}
 .price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(226,184,78,.35);padding-top:16px;margin-top:6px}
 .price b{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:34px;color:var(--gold)}
 .price span{font-size:14px;opacity:.8}
-.pay{margin-top:14px;min-height:46px}
-.pay.intl{margin-top:8px}
+.cur{display:flex;gap:6px;margin:16px 0 0;border-top:1px solid rgba(226,184,78,.35);padding-top:16px}
+.cur button{flex:1;font:600 13px Figtree,sans-serif;color:var(--ivory);background:transparent;border:1px solid rgba(226,184,78,.4);padding:8px 6px;cursor:pointer}
+.cur button[aria-selected=true]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.cur button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.opt .price{border-top:0;padding-top:12px;margin-top:0}
+.pay{margin-top:10px;min-height:46px}
+.js .opt[hidden]{display:none}
 .fine{font-size:13px;opacity:.75;margin-top:14px}
 .fine a{color:var(--gold)}
 .later{margin-top:48px;color:var(--mute);font-size:15px;border-top:1px solid var(--line);padding-top:18px}
@@ -88,10 +93,34 @@ p{margin:0 0 .8em}
       <h3>The Proximity OS Toolkit</h3>
       <p>Five Toolkits that turn the framework into decision discipline, for your own use:</p>
       <ol><li>The Decision Audit</li><li>Founder Conflict</li><li>Leadership Emotional Governance</li><li>Relationships and Boundaries</li><li>The Proximity Tax Calculator</li></ol>
-      <div class="price"><b>₹1,500</b><span>including GST · in India</span></div>
-      <div class="pay"><form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_TihzLRxtRmBJyC" async> </script> </form></div>
-      <div class="pay intl" id="pay-intl" hidden></div>
-      <p class="fine">Outside India: $40 or €35, payable by international card (coming soon). The files open straight after payment, and the link is also in your receipt. Not refundable, except for a broken link or a duplicate payment: <a href="/refunds/">Refund policy</a>. For your personal use: <a href="/terms/">Terms</a>. Your details are used only for this purchase and its invoice: <a href="/privacy/">Privacy notice</a>.</p>
+      <div class="cur" role="tablist" aria-label="Currency">
+        <button type="button" role="tab" id="c-inr" aria-controls="o-inr" aria-selected="true">India · ₹</button>
+        <button type="button" role="tab" id="c-usd" aria-controls="o-usd" aria-selected="false">US dollars · $</button>
+        <button type="button" role="tab" id="c-eur" aria-controls="o-eur" aria-selected="false">Euros · €</button>
+      </div>
+      <div class="opt" id="o-inr" role="tabpanel" aria-labelledby="c-inr">
+        <div class="price"><b>₹1,500</b><span>including GST · in India · UPI, cards, net banking</span></div>
+        <div class="pay"><form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_TihzLRxtRmBJyC" async> </script> </form></div>
+      </div>
+      <div class="opt" id="o-usd" role="tabpanel" aria-labelledby="c-usd" hidden>
+        <div class="price"><b>$40</b><span>outside India · international card</span></div>
+        <div class="pay"><form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UAHdnNzntAKajc" async> </script> </form></div>
+      </div>
+      <div class="opt" id="o-eur" role="tabpanel" aria-labelledby="c-eur" hidden>
+        <div class="price"><b>€35</b><span>outside India · international card</span></div>
+        <div class="pay"><form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UAHgVR4SvhXhHn" async> </script> </form></div>
+      </div>
+      <p class="fine">The same five Toolkits at every price. The files open straight after payment, and the link is also in your receipt. Not refundable, except for a broken link or a duplicate payment: <a href="/refunds/">Refund policy</a>. For your personal use: <a href="/terms/">Terms</a>. Your details are used only for this purchase and its invoice: <a href="/privacy/">Privacy notice</a>.</p>
+      <script>
+      (function(){
+        var tabs=[].slice.call(document.querySelectorAll('.cur [role=tab]'));
+        function pick(id){tabs.forEach(function(t){var on=t.id===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});}
+        tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t.id)});
+          t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];pick(n.id);n.focus();}});});
+        var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+        pick(/^Asia\/(Kolkata|Calcutta)$/.test(tz)||!tz?'c-inr':/^Europe\//.test(tz)?'c-eur':'c-usd');
+      })();
+      </script>
     </aside>
   </section>
 

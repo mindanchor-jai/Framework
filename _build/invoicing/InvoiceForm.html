@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><base target="_top">
+<style>
+body{font:14px/1.4 Arial,sans-serif;color:#1B2140;margin:0;padding:4px 2px}
+label{display:block;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#B98A1E;margin:12px 0 4px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid #C9C2AE;font:14px Arial,sans-serif}
+textarea{height:54px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.chk{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:13px}.chk input{width:auto}
+button{margin-top:16px;background:#0B1238;color:#F5EFE0;border:0;padding:10px 18px;font:bold 14px Arial;cursor:pointer}
+#msg{margin-top:12px;font-size:13px}.err{color:#A4472F}.ok{color:#2E6B3A}
+.hint{font-size:12px;color:#5A5F73;margin-top:4px}
+</style></head><body>
+<label>Razorpay payment ID</label><input id="paymentId" placeholder="pay_…">
+<div class="hint">Razorpay Dashboard › Payment Button › Transactions: the payment's ID, name, email and contact.</div>
+<div class="row">
+  <div><label>Payment date</label><input id="paymentDate" type="date"></div>
+  <div><label>Currency</label><select id="currency"><option>INR</option><option>USD</option><option>EUR</option></select></div>
+  <div><label>Amount paid</label><input id="amount" type="number" step="0.01"></div>
+</div>
+<label>Buyer's name</label><input id="name">
+<label>Buyer's email</label><input id="email" type="email">
+<label>Address (as given)</label><textarea id="address"></textarea>
+<div id="in"><label>State (place of supply)</label><select id="state"><option value="">Choose…</option><? states.forEach(function(s){ ?><option><?= s ?></option><? }) ?></select>
+<label>Buyer's GSTIN (only for a registered business)</label><input id="buyerGstin"></div>
+<div id="out" style="display:none"><label>Country</label><input id="country"></div>
+<div class="chk"><input type="checkbox" id="send" checked><span>Email the invoice to the buyer</span></div>
+<button id="go">Issue invoice</button>
+<div id="msg"></div>
+<script>
+var P = <?!= JSON.stringify(prices) ?>;
+var $ = function(i){return document.getElementById(i)};
+$('paymentDate').value = new Date().toISOString().slice(0,10);
+function cur(){ var c=$('currency').value; $('amount').value=P[c]; $('in').style.display=c==='INR'?'':'none'; $('out').style.display=c==='INR'?'none':''; }
+$('currency').onchange = cur; cur();
+$('go').onclick = function(){
+  var f={}; ['paymentId','paymentDate','currency','amount','name','email','address','state','country','buyerGstin'].forEach(function(k){f[k]=$(k).value}); f.send=$('send').checked;
+  $('go').disabled=true; $('msg').className=''; $('msg').textContent='Making the invoice…';
+  google.script.run.withSuccessHandler(function(r){ $('msg').className='ok'; $('msg').textContent=r; })
+    .withFailureHandler(function(e){ $('go').disabled=false; $('msg').className='err'; $('msg').textContent=e.message; }).issueInvoice(f);
+};
+</script></body></html>

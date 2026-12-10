@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;color:#1B2140;background:#ffffff}
+.band td{background:#0B1238;vertical-align:middle;padding:22px 34px;border-bottom:3px solid #E2B84E}
+.band img{height:72px}
+.doctype{font-family:Georgia,serif;color:#F5EFE0;font-size:20pt;text-align:right;letter-spacing:1px}
+.doctype span{display:block;font-family:Arial,sans-serif;font-size:8.5pt;letter-spacing:2px;color:#E2B84E;margin-top:4px}
+.wrap{padding:26px 34px 10px}
+table{border-collapse:collapse;width:100%}
+.k{font-size:7.5pt;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;color:#B98A1E;padding-bottom:5px}
+.parties td{vertical-align:top;width:50%;padding-right:20px;line-height:1.5}
+.parties b{font-family:Georgia,serif;font-size:12pt;font-weight:normal;color:#0B1238}
+.meta{margin:20px 0 18px}
+.meta td{background:#F5EFE0;padding:10px 12px;border-right:1px solid #E3D9C2;width:25%;vertical-align:top;line-height:1.4}
+.meta td:last-child{border-right:0}
+.meta small{display:block;font-size:7pt;letter-spacing:1.4px;text-transform:uppercase;color:#5A5F73;margin-bottom:3px}
+.items th{font-size:7.5pt;letter-spacing:1.4px;text-transform:uppercase;color:#F5EFE0;background:#0B1238;text-align:left;padding:8px 10px;font-weight:bold}
+.items td{padding:10px;border-bottom:1px solid #E3D9C2;vertical-align:top}
+.items .r{text-align:right;white-space:nowrap}
+.items .d{font-family:Georgia,serif;font-size:11pt;color:#0B1238}
+.items .d span{display:block;font-family:Arial,sans-serif;font-size:8.5pt;color:#5A5F73;margin-top:3px}
+.totals{width:46%;margin-left:54%;margin-top:6px}
+.totals td{padding:6px 10px}
+.totals .r{text-align:right}
+.totals .grand td{background:#0B1238;color:#F5EFE0;font-weight:bold;font-size:11.5pt}
+.totals .grand td.r{color:#E2B84E}
+.words{margin-top:12px;font-size:9pt;color:#5A5F73}
+.notes{margin-top:22px;font-size:8.5pt;color:#5A5F73;line-height:1.55;border-top:1px solid #E3D9C2;padding-top:12px}
+.sign{margin-top:26px}
+.sign td{vertical-align:bottom}
+.sign .who{text-align:right;font-size:9pt;color:#1B2140}
+.sign .who b{font-family:Georgia,serif;font-weight:normal;font-size:11pt;color:#0B1238}
+.foot{margin-top:30px;padding:12px 34px;border-top:1px solid #E3D9C2;font-size:8pt;color:#5A5F73;text-align:center}
+.foot i{font-family:Georgia,serif;color:#B98A1E;font-size:10pt}
+</style></head>
+<body>
+<table class="band"><tr>
+  <td><img src="{{LOGO}}" alt="Mind Anchor"></td>
+  <td class="doctype">{{DOC_TITLE}}<span>{{DOC_SUB}}</span></td>
+</tr></table>
+
+<div class="wrap">
+<table class="parties"><tr>
+  <td><div class="k">From</div><b>Mind Anchor</b><br>{{SELLER_ADDRESS}}<br>{{SELLER_TAX_LINE}}<br>mind.anchor@zohomail.in · mindanchors.com</td>
+  <td><div class="k">Billed to</div><b>{{BUYER_NAME}}</b><br>{{BUYER_ADDRESS}}{{BUYER_TAX_LINE}}<br>{{BUYER_EMAIL}}</td>
+</tr></table>
+
+<table class="meta"><tr>
+  <td><small>Invoice number</small>{{INVOICE_NO}}</td>
+  <td><small>Invoice date</small>{{INVOICE_DATE}}</td>
+  <td><small>{{PLACE_LABEL}}</small>{{PLACE}}</td>
+  <td><small>Paid · Razorpay</small>{{PAYMENT_ID}}<br>{{PAYMENT_DATE}}</td>
+</tr></table>
+
+<table class="items">
+  <tr><th>Description</th><th>{{CODE_HEAD}}</th><th class="r">Qty</th><th class="r">{{VALUE_HEAD}}</th></tr>
+  <tr><td class="d">The Proximity OS Toolkit<span>Five Toolkits (PDF), delivered digitally on {{PAYMENT_DATE}}, for personal use</span></td><td>{{SAC}}</td><td class="r">1</td><td class="r">{{TAXABLE}}</td></tr>
+</table>
+
+<table class="totals">
+{{TAX_ROWS}}
+  <tr class="grand"><td>Total paid</td><td class="r">{{TOTAL}}</td></tr>
+</table>
+<div class="words">{{WORDS}}</div>
+
+<div class="notes">{{TAX_NOTE}}<br>Paid in full on {{PAYMENT_DATE}}. Refunds only for a broken link or a duplicate payment (mindanchors.com/refunds). For questions about this invoice, write to mind.anchor@zohomail.in with the invoice number.</div>
+
+<table class="sign"><tr>
+  <td></td>
+  <td class="who">{{SIGNATURE}}<b>Jai</b><br>Authorised signatory, Mind Anchor</td>
+</tr></table>
+</div>
+<div class="foot"><i>See the pattern. Choose the path.</i><br>Mind Anchor · {{SELLER_ADDRESS_ONELINE}}</div>
+</body></html>
